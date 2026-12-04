@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>मुद्रा बदलें — Currency Converter | ₹ $ £ €</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fff6e9;
+        --bg-deep: #ffe9c4;
+        --card: #ffffff;
+        --ink: #3d2405;
+        --ink-soft: #7a5a2e;
+        --saffron: #f08c00;
+        --saffron-deep: #d97706;
+        --saffron-soft: #fff1d6;
+        --maroon: #9a3412;
+        --green: #15803d;
+        --line: #f3d9ae;
+        --field: #fffaf1;
+        --shadow: 0 10px 30px rgba(154, 52, 18, 0.14);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221503;
+          --bg-deep: #2e1c05;
+          --card: #33220a;
+          --ink: #fdf3e0;
+          --ink-soft: #d9b98a;
+          --saffron: #f5a623;
+          --saffron-deep: #f08c00;
+          --saffron-soft: #4a2f0b;
+          --maroon: #fbbf24;
+          --green: #4ade80;
+          --line: #5c3f16;
+          --field: #2a1a04;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% -10%, var(--bg-deep), transparent 70%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      header { text-align: center; padding: 10px 4px 18px; }
+      .sun {
+        width: 64px; height: 64px; margin: 0 auto 10px;
+        display: grid; place-items: center;
+      }
+      h1 {
+        font-family: "Baloo 2", "Mukta", sans-serif;
+        font-size: clamp(1.7rem, 6vw, 2.3rem);
+        font-weight: 800;
+        margin: 0 0 4px;
+        line-height: 1.15;
+        color: var(--maroon);
+      }
+      .sub {
+        margin: 0;
+        font-size: 1.02rem;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+      }
+      label.flabel {
+        display: block;
+        font-weight: 700;
+        font-size: 0.98rem;
+        margin: 0 0 8px;
+      }
+      label.flabel .en { color: var(--ink-soft); font-weight: 500; font-size: 0.88rem; }
+      .amount-row { display: flex; gap: 10px; }
+      .amount-row input {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-family: "Baloo 2", "Mukta", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--field);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 14px;
+        min-height: 60px;
+      }
+      .amount-row input:focus, select:focus {
+        outline: 3px solid var(--saffron);
+        outline-offset: 1px;
+        border-color: var(--saffron);
+      }
+      .quick { margin: 14px 0 4px; }
+      .quick p {
+        margin: 0 0 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .quick-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+      .qbtn {
+        font-family: inherit;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--maroon);
+        background: var(--saffron-soft);
+        border: 2px solid var(--saffron);
+        border-radius: 999px;
+        padding: 8px 18px;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      .qbtn:active { background: var(--saffron); color: #fff; }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        align-items: end;
+        margin-top: 18px;
+      }
+      select {
+        width: 100%;
+        font-family: inherit;
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--field);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 8px;
+        min-height: 56px;
+        cursor: pointer;
+      }
+      .swap {
+        font-family: inherit;
+        width: 56px; height: 56px;
+        border-radius: 50%;
+        border: none;
+        background: var(--saffron);
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(240, 140, 0, 0.45);
+        margin-bottom: 0;
+      }
+      .swap:active { background: var(--saffron-deep); transform: rotate(180deg); }
+      .swap { transition: transform 0.25s ease; }
+      @media (prefers-reduced-motion: reduce) { .swap { transition: none; } }
+      .result {
+        margin-top: 22px;
+        background: var(--saffron-soft);
+        border: 2px dashed var(--saffron);
+        border-radius: 16px;
+        padding: 16px;
+        text-align: center;
+      }
+      .result .rlabel {
+        font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 2px;
+      }
+      .result .rvalue {
+        font-family: "Baloo 2", "Mukta", sans-serif;
+        font-size: clamp(1.9rem, 8vw, 2.6rem);
+        font-weight: 800;
+        color: var(--maroon);
+        margin: 0;
+        line-height: 1.2;
+        word-break: break-word;
+      }
+      .result .rrate { margin: 6px 0 0; font-size: 1rem; font-weight: 600; }
+      .status {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .status .src { font-size: 0.9rem; color: var(--ink-soft); font-weight: 500; }
+      .status .src .live-dot {
+        display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--green); margin-right: 5px; vertical-align: middle;
+      }
+      .refresh {
+        font-family: inherit;
+        font-size: 0.95rem; font-weight: 700;
+        color: #fff; background: var(--maroon);
+        border: none; border-radius: 999px;
+        padding: 8px 16px; min-height: 44px; cursor: pointer;
+      }
+      .refresh:disabled { opacity: 0.55; cursor: wait; }
+      .popular { margin-top: 26px; }
+      .popular h2 {
+        font-family: "Baloo 2", "Mukta", sans-serif;
+        font-size: 1.25rem; font-weight: 700; color: var(--maroon);
+        margin: 0 0 10px;
+      }
+      .popular h2 .en { color: var(--ink-soft); font-family: "Mukta", sans-serif; font-size: 0.9rem; font-weight: 500; }
+      .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .chip {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+      .chip b { font-family: "Baloo 2", "Mukta", sans-serif; font-size: 1.12rem; color: var(--maroon); display: block; }
+      .chip span { color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; }
+      .note {
+        margin-top: 22px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+      footer {
+        text-align: center;
+        margin-top: 30px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      footer .by {
+        font-family: "Baloo 2", "Mukta", sans-serif;
+        font-weight: 700; color: var(--maroon); font-size: 1.05rem;
+      }
+      @media (max-width: 380px) {
+        .chips { grid-template-columns: 1fr; }
+        .pair { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+        select { font-size: 0.98rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="sun" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="">
+            <g stroke="#f08c00" stroke-width="4" stroke-linecap="round">
+              <line x1="32" y1="2" x2="32" y2="10"/><line x1="32" y1="54" x2="32" y2="62"/>
+              <line x1="2" y1="32" x2="10" y2="32"/><line x1="54" y1="32" x2="62" y2="32"/>
+              <line x1="11" y1="11" x2="17" y2="17"/><line x1="47" y1="47" x2="53" y2="53"/>
+              <line x1="53" y1="11" x2="47" y2="17"/><line x1="17" y1="47" x2="11" y2="53"/>
+            </g>
+            <circle cx="32" cy="32" r="14" fill="#f5a623"/>
+            <circle cx="27" cy="30" r="2" fill="#7c2d12"/><circle cx="37" cy="30" r="2" fill="#7c2d12"/>
+            <path d="M26 36 Q32 41 38 36" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1>मुद्रा बदलें</h1>
+        <p class="sub">Currency Converter — रुपया, डॉलर, पाउंड, यूरो… आज के लाइव रेट से बदलें</p>
+      </header>
+
+      <section class="card" aria-label="मुद्रा बदलने का औज़ार">
+        <label class="flabel" for="amount">कितने पैसे बदलने हैं? <span class="en">(Amount)</span></label>
+        <div class="amount-row">
+          <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" autocomplete="off" />
+        </div>
+
+        <div class="quick">
+          <p>झटपट रकम चुनें — Quick amount:</p>
+          <div class="quick-btns">
+            <button type="button" class="qbtn" data-amt="99" data-cur="INR">₹99</button>
+            <button type="button" class="qbtn" data-amt="199" data-cur="INR">₹199</button>
+            <button type="button" class="qbtn" data-amt="5" data-cur="USD">$5</button>
+            <button type="button" class="qbtn" data-amt="1.65" data-cur="GBP">£1.65</button>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <label class="flabel" for="from">इस मुद्रा से <span class="en">(From)</span></label>
+            <select id="from"></select>
+          </div>
+          <button type="button" class="swap" id="swap" aria-label="मुद्राएँ आपस में बदलें — Swap currencies">⇄</button>
+          <div>
+            <label class="flabel" for="to">इस मुद्रा में <span class="en">(To)</span></label>
+            <select id="to"></select>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="rlabel" id="rlabel">नतीजा — Result</p>
+          <p class="rvalue" id="rvalue">…</p>
+          <p class="rrate" id="rrate"></p>
+        </div>
+
+        <div class="status">
+          <span class="src" id="src"></span>
+          <button type="button" class="refresh" id="refresh">↻ रेट ताज़ा करें</button>
+        </div>
+      </section>
+
+      <section class="popular" aria-label="आज के मशहूर रेट">
+        <h2>आज के रेट — रुपये में <span class="en">(Popular rates in ₹)</span></h2>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <p class="note">
+        रेट हर रोज़ European Central Bank के आँकड़ों से आते हैं, इसलिए बैंक या मनी-एक्सचेंज की
+        असली दर से थोड़ा फ़र्क हो सकता है। यह औज़ार बिल्कुल मुफ़्त है — कोई साइन-अप नहीं, कोई पेमेंट नहीं।
+        Rates come from European Central Bank data and may differ slightly from your bank's rate.
+      </p>
+
+      <footer>
+        <p class="by">By Mahesh Kumar</p>
+        <p>Good Morning Kids — रोज़ के काम के मुफ़्त औज़ार</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+
+      var CURRENCIES = [
+        { code: "INR", sym: "₹",    name: "रुपया — Indian Rupee" },
+        { code: "USD", sym: "$",    name: "डॉलर — US Dollar" },
+        { code: "GBP", sym: "£",    name: "पाउंड — British Pound" },
+        { code: "EUR", sym: "€",    name: "यूरो — Euro" },
+        { code: "AED", sym: "د.إ",  name: "दिरहम — UAE Dirham" },
+        { code: "AUD", sym: "A$",   name: "ऑस्ट्रेलियाई डॉलर — Australian Dollar" },
+        { code: "CAD", sym: "C$",   name: "कनाडाई डॉलर — Canadian Dollar" },
+        { code: "JPY", sym: "¥",    name: "येन — Japanese Yen" }
+      ];
+      var CODES = CURRENCIES.map(function (c) { return c.code; });
+
+      /* Last-resort rates if both free APIs are unreachable.
+         Real snapshot fetched at build time: 4 Dec 2026, per 1 EUR,
+         source: fawazahmed0 currency-api. Always labelled with its date. */
+      var SNAPSHOT = {
+        date: "2026-12-04",
+        rates: { EUR: 1, INR: 100.59400985, USD: 1.08103205, GBP: 0.8339381,
+                 AED: 3.97009021, AUD: 1.63333243, CAD: 1.54300109, JPY: 173.93052706 }
+      };
+
+      var state = {
+        rates: null,      // per 1 EUR
+        date: null,       // rate date string from source
+        live: false,
+        sourceName: ""
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var amountEl = $("amount"), fromEl = $("from"), toEl = $("to");
+
+      CURRENCIES.forEach(function (c) {
+        var o1 = document.createElement("option");
+        o1.value = c.code; o1.textContent = c.sym + " " + c.code + " · " + c.name;
+        fromEl.appendChild(o1);
+        var o2 = document.createElement("option");
+        o2.value = c.code; o2.textContent = c.sym + " " + c.code + " · " + c.name;
+        toEl.appendChild(o2);
+      });
+      fromEl.value = "INR";
+      toEl.value = "USD";
+
+      function symOf(code) {
+        for (var i = 0; i < CURRENCIES.length; i++) if (CURRENCIES[i].code === code) return CURRENCIES[i].sym;
+        return code;
+      }
+
+      function fmtMoney(value, code) {
+        var digits = code === "JPY" ? 0 : 2;
+        try {
+          return new Intl.NumberFormat("en-IN", {
+            style: "currency", currency: code,
+            minimumFractionDigits: digits, maximumFractionDigits: digits
+          }).format(value);
+        } catch (e) {
+          return symOf(code) + " " + value.toFixed(digits);
+        }
+      }
+
+      function fmtRate(r) {
+        if (r >= 100) return r.toFixed(2);
+        if (r >= 1) return r.toFixed(4);
+        return r.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "";
+        var p = iso.split("-");
+        if (p.length !== 3) return iso;
+        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+
+      function convert() {
+        if (!state.rates) return;
+        var amt = parseFloat(amountEl.value);
+        if (isNaN(amt) || amt < 0) amt = 0;
+        var from = fromEl.value, to = toEl.value;
+        var rate = state.rates[to] / state.rates[from];
+        var out = amt * rate;
+        $("rlabel").textContent = fmtMoney(amt, from) + " बराबर है — equals";
+        $("rvalue").textContent = fmtMoney(out, to);
+        $("rrate").textContent = "आज का रेट: 1 " + from + " = " + fmtRate(rate) + " " + to +
+          "  ·  रेट की तारीख़: " + fmtDate(state.date);
+        renderChips();
+        renderSource();
+      }
+
+      function renderChips() {
+        if (!state.rates) return;
+        var box = $("chips");
+        box.innerHTML = "";
+        ["USD", "GBP", "EUR", "AED"].forEach(function (code) {
+          var inr = state.rates["INR"] / state.rates[code];
+          var d = document.createElement("div");
+          d.className = "chip";
+          var names = { USD: "अमेरिकी डॉलर", GBP: "ब्रिटिश पाउंड", EUR: "यूरो", AED: "UAE दिरहम" };
+          d.innerHTML = "";
+          var b = document.createElement("b");
+          b.textContent = "1 " + code + " = ₹" + fmtRate(inr);
+          var s = document.createElement("span");
+          s.textContent = names[code] + " · " + fmtDate(state.date);
+          d.appendChild(b); d.appendChild(s);
+          box.appendChild(d);
+        });
+      }
+
+      function renderSource() {
+        var el = $("src");
+        if (state.live) {
+          el.innerHTML = "";
+          var dot = document.createElement("span");
+          dot.className = "live-dot";
+          el.appendChild(dot);
+          el.appendChild(document.createTextNode("लाइव रेट · " + state.sourceName + " · " + fmtDate(state.date)));
+        } else {
+          el.textContent = "सहेजे हुए रेट (इंटरनेट नहीं मिला) · " + fmtDate(state.date);
+        }
+      }
+
+      function complete(rates, date, live, sourceName) {
+        state.rates = rates; state.date = date; state.live = live; state.sourceName = sourceName;
+        convert();
+      }
+
+      function fetchFallback() {
+        return fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json")
+          .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+          .then(function (j) {
+            var rates = { EUR: 1 };
+            CODES.forEach(function (code) {
+              if (code !== "EUR") rates[code] = j.eur[code.toLowerCase()];
+            });
+            var ok = CODES.every(function (code) { return typeof rates[code] === "number" && rates[code] > 0; });
+            if (!ok) throw new Error("missing");
+            return { rates: rates, date: j.date };
+          });
+      }
+
+      function loadRates() {
+        var btn = $("refresh");
+        btn.disabled = true;
+        fetch("https://api.frankfurter.app/latest?from=EUR&to=" + CODES.join(","))
+          .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+          .then(function (j) {
+            var rates = { EUR: 1 };
+            CODES.forEach(function (code) { if (code !== "EUR") rates[code] = j.rates[code]; });
+            /* Frankfurter (ECB) does not publish AED — fill any gap from the fallback API. */
+            var missing = CODES.some(function (code) { return typeof rates[code] !== "number"; });
+            if (missing) {
+              return fetchFallback().then(function (fb) {
+                CODES.forEach(function (code) {
+                  if (typeof rates[code] !== "number") rates[code] = fb.rates[code];
+                });
+                return { rates: rates, date: j.date };
+              });
+            }
+            return { rates: rates, date: j.date };
+          })
+          .then(function (res) { complete(res.rates, res.date, true, "Frankfurter (ECB)"); })
+          .catch(function () {
+            return fetchFallback()
+              .then(function (fb) { complete(fb.rates, fb.date, true, "Currency API"); })
+              .catch(function () { complete(SNAPSHOT.rates, SNAPSHOT.date, false, ""); });
+          })
+          .then(function () { btn.disabled = false; }, function () { btn.disabled = false; });
+      }
+
+      amountEl.addEventListener("input", convert);
+      fromEl.addEventListener("change", convert);
+      toEl.addEventListener("change", convert);
+      $("swap").addEventListener("click", function () {
+        var t = fromEl.value; fromEl.value = toEl.value; toEl.value = t;
+        convert();
+      });
+      $("refresh").addEventListener("click", loadRates);
+      document.querySelectorAll(".qbtn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          amountEl.value = b.getAttribute("data-amt");
+          fromEl.value = b.getAttribute("data-cur");
+          if (toEl.value === fromEl.value) toEl.value = fromEl.value === "INR" ? "USD" : "INR";
+          convert();
+        });
+      });
+
+      /* Show the dated snapshot instantly, then replace with live rates. */
+      complete(SNAPSHOT.rates, SNAPSHOT.date, false, "");
+      loadRates();
+    </script>
+  <div style="text-align:center;padding:14px 10px;background:#fff3e0;border-top:2px solid #ff9800;font-family:sans-serif;font-size:15px;">🎁 <a href="https://t.me/GoodMorningKidsBot" target="_blank" rel="noopener" style="color:#e65100;font-weight:700;">Good Morning Kids Printable Pack (20 pages) — sirf ₹199, yahan se lo!</a></div>
+<!-- Adsterra ads (GitHub Pages site 6231775) -->
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f2aab14137246b166ffab0c2f48eb225"></script>
+<div id="container-f2aab14137246b166ffab0c2f48eb225"></div>
+<script data-cfasync="false" src="https://bauval.org/14/b26c99f8ab4002c619dc2e982f8e61aa"></script>
+</body>
+</html>
